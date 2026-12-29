@@ -1,4 +1,4 @@
-const V='a2',O='ocr1',F=['./','index.html','app.js','add.js','app.css','jsqr.js','pdf-lib.min.js','manifest.webmanifest','icon-180.png','icon-192.png'];
+const V='a3',O='ocr1',F=['./','index.html','app.js','add.js','app.css','read.js','dig.js','dig.bin','jsqr.js','pdf-lib.min.js','manifest.webmanifest','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==O).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // ملفات القراءة كبيرة، تنخزن أول مرة تنطلب. المحرك مضغوط وينفتح هنا
